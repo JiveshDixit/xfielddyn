@@ -87,7 +87,7 @@ table = xf.compare_models(
 ## Testing
 
 ```bash
-pip install "xfielddyn[test,nn,ml]"
+git clone https://github.com/JiveshDixit/xfielddyn && cd xfielddyn && pip install -e ".[test,nn,ml]"
 pytest
 ```
 
