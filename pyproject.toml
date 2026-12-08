@@ -1,0 +1,64 @@
+# xFieldDyn
+# Author: Jivesh Dixit
+
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xfielddyn"
+version = "0.4.0"
+description = "Linear inverse models, field decompositions and machine learning for climate and fluid fields, on JAX and xarray."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Jivesh Dixit" }]
+keywords = [
+    "climate", "linear inverse model", "LIM", "EOF", "PCA", "CCA", "MJO", "BSISO",
+    "ENSO", "subseasonal", "forecasting", "jax", "flax", "xarray",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Atmospheric Science",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "jax>=0.4.30",
+    "xarray>=2023.12",
+    "pandas>=2.1",
+]
+
+[project.optional-dependencies]
+nn = ["flax>=0.8.5", "optax>=0.2.2"]
+ml = ["scikit-learn>=1.3", "optuna>=3.4"]
+boost = ["xgboost>=2.0", "lightgbm>=4.0"]
+wavelet = ["pycwt>=0.4.0b0"]
+test = ["pytest>=7", "cftime>=1.6", "scikit-learn>=1.3"]
+all = [
+    "flax>=0.8.5", "optax>=0.2.2", "scikit-learn>=1.3", "optuna>=3.4",
+    "xgboost>=2.0", "lightgbm>=4.0", "cftime>=1.6",
+]
+
+# Add once the repository is public:
+# [project.urls]
+# Homepage = "https://github.com/<github-user>/xfielddyn"
+# Source = "https://github.com/<github-user>/xfielddyn"
+# Changelog = "https://github.com/<github-user>/xfielddyn/blob/main/CHANGES.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::RuntimeWarning", "ignore::DeprecationWarning"]

@@ -1,0 +1,6 @@
+# xFieldDyn
+# Author: Jivesh Dixit
+include LICENSE README.md CHANGES.md
+recursive-include tests *.py
+global-exclude *.py[cod]
+prune **/__pycache__
