@@ -15,9 +15,8 @@ autocorrelated geophysical data.
 ## Installation
 
 ```bash
-pip install xfielddyn                 # core: LIM, decompositions, spectra, metrics
-pip install "xfielddyn[nn]"           # + Flax / Optax neural models
-pip install "xfielddyn[ml,boost]"     # + scikit-learn, Optuna, XGBoost, LightGBM
+conda install -c conda-forge xfielddyn          # once the conda-forge package is live (Linux, macOS)
+pip install "xfielddyn @ git+https://github.com/JiveshDixit/xfielddyn@v0.1.0"
 ```
 
 The core needs NumPy, SciPy, JAX, xarray and pandas. The neural models, tree
