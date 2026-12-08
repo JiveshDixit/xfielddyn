@@ -1,0 +1,66 @@
+/* xFieldDyn | Author: Jivesh Dixit */
+
+/* Ocean palette on top of pydata-sphinx-theme. */
+html[data-theme="light"] {
+  --pst-color-primary: #0e7490;
+  --pst-color-secondary: #c2410c;
+  --pst-color-accent: #c2410c;
+  --pst-color-link: #0e7490;
+  --pst-color-link-hover: #c2410c;
+  --pst-color-inline-code: #9a3412;
+}
+
+html[data-theme="dark"] {
+  --pst-color-primary: #38bdf8;
+  --pst-color-secondary: #fb923c;
+  --pst-color-accent: #fb923c;
+  --pst-color-link: #38bdf8;
+  --pst-color-link-hover: #fb923c;
+  --pst-color-inline-code: #fdba74;
+}
+
+.navbar-brand img {
+  height: 2rem;
+}
+
+/* Landing page */
+section#xfielddyn > h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.2rem;
+  background: linear-gradient(90deg, var(--pst-color-primary), var(--pst-color-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.xfd-hero {
+  padding: 0 0 0.5rem 0;
+}
+
+.xfd-hero p.xfd-tagline {
+  font-size: 1.25rem;
+  color: var(--pst-color-text-muted);
+  max-width: 46rem;
+  margin-top: 0;
+}
+
+.sd-card {
+  border-radius: 0.75rem;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.sd-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(14, 116, 144, 0.18);
+}
+
+.sd-card-title {
+  color: var(--pst-color-primary);
+}
+
+/* Tables produced by autosummary read better without hard row rules. */
+table.autosummary td {
+  vertical-align: top;
+}

@@ -143,7 +143,7 @@ def background_spectrum(power_sym, power_asym, freq, wavenumber,
     The background is the mean of the symmetric and antisymmetric power,
     computed on positive frequencies only and then:
 
-    1. smoothed along **wavenumber** (|k| <= ``wavenumber_limit``) with a
+    1. smoothed along **wavenumber** (``|k| <= wavenumber_limit``) with a
        frequency-dependent number of 1-2-1 passes: 5 below 0.1 cpd, 10 for
        0.1-0.2, 20 for 0.2-0.3 and 40 above 0.3 cpd;
     2. smoothed along **frequency** with ``frequency_passes`` 1-2-1 passes, for
@@ -335,7 +335,7 @@ def welch_dof(segment_length, step, n_segments, taper_fraction=0.1):
     """
     Equivalent degrees of freedom of a Welch (WOSA) spectral estimate.
 
-    Percival and Walden (1993, eq. 292b): with taper h normalised to unit energy,
+    Percival and Walden (1993, eq. 292b): with taper h normalised to unit energy::
 
         nu = 2 N_B / (1 + 2 sum_{m=1}^{N_B-1} (1 - m/N_B) |sum_t h_t h_{t+mS}|^2)
 
@@ -428,18 +428,19 @@ def cross_spectrum(x, y, segment_length=None, overlap_fraction=0.5, taper_fracti
 
     Returns
     -------
-    dict with
-        'frequency'
-        'pxx', 'pyy'          -- auto-spectra
-        'pxy'                 -- complex cross-spectrum, mean of conj(X) * Y
-        'coherence'           -- squared coherence |pxy|^2 / (pxx pyy), in [0, 1]
-        'phase'               -- angle(pxy) in radians. Negative phase at
-                                 frequency f means y lags x; for a pure delay d,
-                                 phase = -2 pi f d.
-        'dof'                 -- equivalent degrees of freedom (``welch_dof``)
-        'coherence_threshold' -- squared coherence exceeded by chance with
-                                 probability 1 - confidence, using nu/2
-                                 effective segments: 1 - (1-confidence)^(1/(nu/2-1))
+    dict
+        With the keys:
+
+        - ``'frequency'``
+        - ``'pxx'``, ``'pyy'``: auto-spectra
+        - ``'pxy'``: complex cross-spectrum, mean of conj(X) * Y
+        - ``'coherence'``: squared coherence ``|pxy|^2 / (pxx pyy)``, in [0, 1]
+        - ``'phase'``: angle(pxy) in radians. Negative phase at frequency f
+          means y lags x; for a pure delay d, phase = -2 pi f d.
+        - ``'dof'``: equivalent degrees of freedom (``welch_dof``)
+        - ``'coherence_threshold'``: squared coherence exceeded by chance with
+          probability 1 - confidence, using nu/2 effective segments:
+          ``1 - (1-confidence)^(1/(nu/2-1))``
     """
     x = np.asarray(x, dtype=float)
     y = np.asarray(y, dtype=float)

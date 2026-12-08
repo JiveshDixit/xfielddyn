@@ -1,0 +1,10 @@
+# xFieldDyn | Author: Jivesh Dixit
+# Packages needed to build the documentation (on top of xfielddyn itself).
+sphinx>=7.3
+pydata-sphinx-theme>=0.16
+myst-parser>=3.0
+sphinx-copybutton>=0.5.2
+sphinx-design>=0.6
+# Imported when documenting the neural models and xfielddyn.nn
+flax>=0.8.5
+optax>=0.2.2

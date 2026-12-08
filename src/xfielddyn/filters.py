@@ -148,7 +148,7 @@ class FIRFilter(BaseFilter):
 
     def response(self, frequencies=None, n=512):
         """
-        Amplitude response |H(f)| on cycles per sample.
+        Amplitude response ``|H(f)|`` on cycles per sample.
 
         Worth plotting before trusting any filtered index: it shows exactly how
         much of the neighbouring band is leaking through, which is the usual

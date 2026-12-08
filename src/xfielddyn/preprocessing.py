@@ -113,11 +113,11 @@ class Detrender(BaseEstimator):
     Parameters
     ----------
     method : {'mean', 'linear', 'harmonic'}
-        'mean'     -- subtract the time mean.
-        'linear'   -- subtract an ordinary least-squares linear trend.
-        'harmonic' -- subtract the mean plus `n_harmonics` harmonics of `period`
-                      (the standard seasonal-cycle removal), optionally together
-                      with a linear trend via `include_trend=True`.
+        - ``'mean'``: subtract the time mean.
+        - ``'linear'``: subtract an ordinary least-squares linear trend.
+        - ``'harmonic'``: subtract the mean plus `n_harmonics` harmonics of
+          `period` (the standard seasonal-cycle removal), optionally together
+          with a linear trend via `include_trend=True`.
     period : float
         Cycle length in samples for the harmonic method (12 for monthly data,
         365.25 for daily, 365 for a noleap model calendar, 4 for seasonal).
@@ -450,15 +450,14 @@ class BaseScaler(BaseEstimator):
     Statistics are estimated over the sample axis and, depending on ``per``,
     over parts of the feature structure:
 
-    per='feature' (default) -- one set of statistics per feature (per grid
-                               point and channel). The classical choice for
-                               PCA/LIM input and tabular predictors.
-    per='channel'           -- one set per channel (last axis), pooled over
-                               samples and space. Preserves spatial gradients
-                               within each variable, which is usually what a
-                               CNN / U-Net should see when channels are
-                               different variables.
-    per='global'            -- a single set for the whole array.
+    * ``per='feature'`` (default): one set of statistics per feature (per grid
+      point and channel). The classical choice for PCA/LIM input and tabular
+      predictors.
+    * ``per='channel'``: one set per channel (last axis), pooled over samples
+      and space. Preserves spatial gradients within each variable, which is
+      usually what a CNN / U-Net should see when channels are different
+      variables.
+    * ``per='global'``: a single set for the whole array.
 
     NaNs are ignored when estimating the statistics and stay NaN in the output.
 
@@ -634,9 +633,9 @@ class LaggedEmbedder(BaseEstimator):
 
     Feeds two consumers:
 
-    * ``ExtendedEOF`` / MSSA, with ``flatten=True`` -> (n_windows, window*features)
+    * ``ExtendedEOF`` / MSSA, with ``flatten=True`` -> ``(n_windows, window*features)``
     * ConvLSTM-style sequence models, with ``flatten=False``
-      -> (n_windows, window, *spatial)
+      -> ``(n_windows, window, *spatial)``
 
     ``unembed`` inverts the operation by diagonal averaging -- the standard SSA
     reconstruction -- so a filtered or forecast set of windows collapses back
@@ -676,7 +675,7 @@ class LaggedEmbedder(BaseEstimator):
         return self.transform(X)
 
     def unembed(self, X_embedded, n_samples=None):
-        """Diagonal-average overlapping windows back to (n_samples, *feature_shape)."""
+        """Diagonal-average overlapping windows back to ``(n_samples, *feature_shape)``."""
         X_embedded = jnp.asarray(X_embedded)
         if self.flatten:
             X_embedded = X_embedded.reshape(

@@ -250,11 +250,11 @@ def select_embedding(ts, method='acf', max_delay=150, m=None, tau_e=None, **kwar
     """
     Choose embedding parameters.
 
-    method='acf'      -- the original rule: m = 4, tau at acf < 0.9. Default.
-    method='mi_fnn'   -- delay from mutual information, dimension from false
-                         nearest neighbours. Data-driven, slower, and it will
-                         generally not return m = 4.
-    method='manual'   -- use the ``m`` and ``tau_e`` given.
+    * ``method='acf'``: the original rule, m = 4, tau at acf < 0.9. Default.
+    * ``method='mi_fnn'``: delay from mutual information, dimension from false
+      nearest neighbours. Data-driven, slower, and it will generally not
+      return m = 4.
+    * ``method='manual'``: use the ``m`` and ``tau_e`` given.
 
     Explicit ``m`` or ``tau_e`` always override the estimate, whichever method
     is selected.
@@ -411,13 +411,13 @@ def preprocess_index(ts, filter_kind='gaussian', sigma=20.3, periods=None,
     Parameters
     ----------
     filter_kind : {'gaussian', 'lanczos', 'gaussian_fir', 'butterworth', None}
-        'gaussian'     -- the original ``gaussian_filter1d`` path (default).
-        'lanczos'      -- ``filters.LanczosFilter``; sharp band isolation, and
-                          the right choice for a band-pass.
-        'gaussian_fir' -- ``filters.GaussianFilter``, the convolution form.
-        'butterworth'  -- ``filters.ButterworthFilter``, zero-phase, loses no
-                          samples; note it is IIR and not jittable.
-        None           -- no filtering.
+        - ``'gaussian'``: the original ``gaussian_filter1d`` path (default).
+        - ``'lanczos'``: ``filters.LanczosFilter``; sharp band isolation, and
+          the right choice for a band-pass.
+        - ``'gaussian_fir'``: ``filters.GaussianFilter``, the convolution form.
+        - ``'butterworth'``: ``filters.ButterworthFilter``, zero-phase, loses
+          no samples; note it is IIR and not jittable.
+        - ``None``: no filtering.
     sigma : float
         Gaussian width in samples. Used by 'gaussian' and 'gaussian_fir'.
     periods : float or (float, float)
@@ -595,9 +595,10 @@ class NLLEAnalysis(BaseEstimator):
 
     Attributes (after ``fit``)
     --------------------------
-    predictability_limit_months_, predictability_limit_years_,
-    T_p_, e_growth_all_, growth_curve_, log_growth_curve_, saturation_level_,
-    ref_states_, embedded_, m_, tau_e_, processed_series_, result_
+    ``predictability_limit_months_``, ``predictability_limit_years_``,
+    ``T_p_``, ``e_growth_all_``, ``growth_curve_``, ``log_growth_curve_``,
+    ``saturation_level_``, ``ref_states_``, ``embedded_``, ``m_``, ``tau_e_``,
+    ``processed_series_``, ``result_``
 
     Notes
     -----

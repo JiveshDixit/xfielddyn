@@ -464,7 +464,7 @@ class WindowedNeuralInverseModel(NeuralInverseModel):
         self.window = int(window)
 
     def fit_trajectory(self, X):
-        """X is (samples, *spatial); windows and targets are formed internally."""
+        """X is ``(samples, *spatial)``; windows and targets are formed internally."""
         from ..preprocessing import LaggedEmbedder
 
         X = jnp.asarray(X)
@@ -486,7 +486,7 @@ class WindowedNeuralInverseModel(NeuralInverseModel):
                                   "or build windows yourself and call fit().")
 
     def predict(self, X_window, lead_time):
-        """`X_window` is (batch, window, *spatial); returns the state at `lead_time`."""
+        """`X_window` is ``(batch, window, *spatial)``; returns the state at `lead_time`."""
         X_window = jnp.asarray(X_window)
         if X_window.shape[1] != self.window:
             raise ValueError(

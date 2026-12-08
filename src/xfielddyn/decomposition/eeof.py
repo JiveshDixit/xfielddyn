@@ -41,7 +41,7 @@ class ExtendedEOF(BaseDecomposition):
     Attributes
     ----------
     components_ : (k, window * features)
-    space_time_patterns_ : (k, window, *feature_shape)
+    space_time_patterns_ : ``(k, window, *feature_shape)``
         The same EOFs reshaped so the lag axis is explicit -- this is what you
         animate to see the propagation.
     """

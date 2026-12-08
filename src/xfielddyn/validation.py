@@ -109,7 +109,7 @@ def effective_dof_field(X, method='decorrelation', reduce='median', max_features
 
     Parameters
     ----------
-    X : (samples, *feature_dims)
+    X : array of shape ``(samples, *feature_dims)``
     reduce : {'median', 'mean', 'min'}
     """
     X = np.asarray(X, dtype=float)
@@ -407,10 +407,10 @@ def train_val_test_split(n_samples, val_size=0.15, test_size=0.15, mode='sequent
     """
     Index sets for a single train / validation / test split.
 
-    mode='sequential' -- train, then validation, then test, in time order, with
-                         ``gap`` samples discarded at each boundary (the honest
-                         split for forecasting; set the gap from ``suggest_gap``).
-    mode='random'     -- a random partition, for exchangeable samples only.
+    * ``mode='sequential'``: train, then validation, then test, in time order,
+      with ``gap`` samples discarded at each boundary (the honest split for
+      forecasting; set the gap from ``suggest_gap``).
+    * ``mode='random'``: a random partition, for exchangeable samples only.
 
     Returns (train, val, test) integer index arrays.
     """

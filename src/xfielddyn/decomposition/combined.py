@@ -85,7 +85,7 @@ class CombinedEOF(BaseDecomposition):
     # -- API ----------------------------------------------------------------
 
     def fit(self, fields, compute_significance=False, effective_dof=None):
-        """`fields` is a list/tuple of arrays, each (samples, *feature_dims)."""
+        """`fields` is a list/tuple of arrays, each ``(samples, *feature_dims)``."""
         if isinstance(fields, (jnp.ndarray, np.ndarray)):
             raise TypeError("CombinedEOF.fit expects a sequence of fields, not one array.")
 
