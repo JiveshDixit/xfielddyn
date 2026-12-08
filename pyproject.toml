@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "xfielddyn"
-version = "0.4.0"
+version = "0.1.0"
 description = "Linear inverse models, field decompositions and machine learning for climate and fluid fields, on JAX and xarray."
 readme = "README.md"
 requires-python = ">=3.11"
