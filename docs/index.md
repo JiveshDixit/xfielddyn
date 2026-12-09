@@ -3,6 +3,8 @@
 # xFieldDyn
 
 :::{div} xfd-hero
+<img src="_static/logo-full-light.png" class="xfd-logo only-light" alt="xFieldDyn: field dynamics for Python">
+<img src="_static/logo-full-dark.png" class="xfd-logo only-dark" alt="xFieldDyn: field dynamics for Python">
 <p class="xfd-tagline">
 Linear inverse models, field decompositions and machine learning for climate and
 fluid fields, built on JAX and xarray.

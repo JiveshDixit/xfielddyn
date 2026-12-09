@@ -105,14 +105,15 @@ html_theme = "pydata_sphinx_theme"
 html_title = f"xFieldDyn {release}"
 html_static_path = ["_static"]
 html_css_files = ["custom.css"]
-html_favicon = "_static/favicon.svg"
+html_favicon = "_static/favicon.png"
 html_show_sourcelink = False
 
 html_theme_options = {
+    # The image already carries the name, so no logo text is set.
     "logo": {
-        "text": "xFieldDyn",
-        "image_light": "_static/logo.svg",
-        "image_dark": "_static/logo.svg",
+        "image_light": "_static/logo-header-light.png",
+        "image_dark": "_static/logo-header-dark.png",
+        "alt_text": "xFieldDyn - Home",
     },
     "icon_links": [
         {
