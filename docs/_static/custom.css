@@ -20,19 +20,30 @@ html[data-theme="dark"] {
 }
 
 .navbar-brand img {
-  height: 2rem;
+  height: 2.4rem;
+  width: auto;
 }
 
-/* Landing page */
+/* Landing page: the logo replaces the visible title; the h1 stays for
+   screen readers, search and the browser tab. */
 section#xfielddyn > h1 {
-  font-size: 3rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  margin-bottom: 0.2rem;
-  background: linear-gradient(90deg, var(--pst-color-primary), var(--pst-color-secondary));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.xfd-hero img.xfd-logo {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  margin: 0.5rem 0 1rem 0;
 }
 
 .xfd-hero {
